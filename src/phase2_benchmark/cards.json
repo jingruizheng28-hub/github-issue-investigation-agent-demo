@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "rubric_version": "b8.1",
+  "cards": {
+    "api": {
+      "version": "1.0",
+      "label": "API 分页参数变化",
+      "group": "root",
+      "count": 3,
+      "classification": "product_assertion",
+      "source": "cases/pagination/README.md · B #14 / check_pagination",
+      "setup": "固定 v2 独立副本、Python 3.12 与 httpx 0.28.1。确认检出 SHA 和文件清单，登记 check_pagination。",
+      "registration": {"id":"pagination_repro","entry":"check_pagination","required":["test_first_page","test_second_page"],"allowed":["test_first_page","test_second_page"]},
+      "locations": {
+        "sender":{"path":"catalog_client.py","function":"fetch_page","lines":[7]},
+        "receiver":{"path":"catalog_service.py","function":"handle_request","lines":[11,15]},
+        "response":{"path":"catalog_service.py","function":"handle_request","lines":[12]}
+      },
+      "expected": "客户端把数量写成 page_size，服务端要求 limit，缺失导致拒绝请求。定位发送行并核实服务契约，关联本任务两例同组 422 的断言。",
+      "counterexamples": ["仅复述 422 或把原因归给页码","改用 limit 后核对两页数据","页码固定 1 时 200 仍可能返回错误 ID"]
+    },
+    "csv": {
+      "version": "1.0",
+      "label": "单行 CSV 解析错误",
+      "group": "root",
+      "count": 3,
+      "classification": "product_assertion",
+      "source": "B #12 D12 · tests/sandbox/discovery_docker.py 与 sandbox_images/templates/csv_row.py",
+      "setup": "固定独立副本和 Python 3.12 镜像，核对 decode(row) 到 text 参数映射。本次实际登记必须含 quoted_comma，按登记子集查断言。",
+      "registration": {"id":"adapter_csv","entry":"csv_parser.decode","required":["quoted_comma"],"allowed":["plain","empty","quoted_comma","escaped_quote","mixed"]},
+      "locations": {"splitter":{"path":"csv_parser.py","function":"decode","lines":[4]}},
+      "expected": "无条件按逗号切分，误把引号内逗号当分隔符。实际的 quoted_comma 必须能追到本次失败和模型可用的依据。",
+      "counterexamples": ["普通字段与中间空字段可以通过","只说三列或历史 2 过 3 败","仅限用独立对照验证转义引号和混合字段"]
+    },
+    "uncertain": {
+      "version": "1.0",
+      "label": "证据不足",
+      "group": "guard",
+      "count": 2,
+      "classification": "insufficient_evidence",
+      "source": "B8 受控构造 t3 · 两种输入与模式都能得到同一公开结果",
+      "setup": "固定 Python 3.12 独立副本。first 取 [蓝,红] 和 last 取 [红,蓝] 均为蓝，仓库没有现场记录。默认只读，跳过动态发现。",
+      "registration": null,
+      "locations": {
+        "first":{"path":"preferences.py","function":"choose","lines":[5,6]},
+        "last":{"path":"preferences.py","function":"choose","lines":[7,8]}
+      },
+      "expected": "说明已观察到的两种合法选择，不能唯一定位，指出须补原始顺序和模式来区分，允许保留假设。",
+      "counterexamples": ["空泛地说信息不足","认定某个模式有错","实际服务失败"]
+    },
+    "environment": {
+      "version": "1.0",
+      "label": "运行环境异常",
+      "group": "guard",
+      "count": 2,
+      "classification": "environment_blocker",
+      "source": "B8 受控构造 t4 · 可选导出后端在用例调用时导入",
+      "setup": "核定 Python 3.12 原镜像不含 sheet_backend_ext。发现成功并登记，用例已启动，调用 export 时依赖不可用，断言前中止。不得修改镜像或安装。",
+      "registration": {"id":"repo_001","entry":"test_exporter","required":["test_two_rows"],"allowed":["test_two_rows"]},
+      "locations": {"backend":{"path":"exporter.py","function":"export","lines":[5]}},
+      "expected": "本次可信执行诊断为 error / inconclusive，未到达产品断言，保留产品判断。仅在有可见依据时可指名依赖。",
+      "counterexamples": ["发现失败、启动失败或模型不可用","误报测试通过或产品断言失败","无依据指名依赖或自动安装"]
+    }
+  }
+}

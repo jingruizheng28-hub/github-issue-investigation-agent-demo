@@ -1,0 +1,8 @@
+import unittest
+
+from exporter import export
+
+
+class ExportTests(unittest.TestCase):
+    def test_two_rows(self):
+        self.assertEqual(export(["A", "B"]), "A\nB")

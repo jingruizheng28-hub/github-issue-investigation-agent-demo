@@ -1,0 +1,40 @@
+# Public application policy. No credentials or repository-specific settings.
+[runtime]
+task_timeout_seconds = 120
+finalization_reserve_seconds = 20
+
+[workspace]
+workspace_timeout_seconds = 20
+remote_query_timeout_seconds = 3
+git_clone_timeout_seconds = 15
+git_fetch_timeout_seconds = 8
+git_checkout_timeout_seconds = 3
+max_workspace_size_mb = 1024
+max_total_workspace_size_mb = 5120
+
+[sandbox]
+max_concurrent = 1
+cpu_cores = 2
+memory_bytes = 1073741824
+tmpfs_bytes = 67108864
+pids_limit = 128
+max_output_bytes = 1048576
+startup_timeout_seconds = 5
+cleanup_timeout_seconds = 2
+
+[prescan]
+target_ms = 200
+timeout_ms = 1000
+ast_target_ms = 100
+ast_timeout_ms = 500
+ast_file_bytes = 262144
+ast_total_bytes = 2097152
+
+[discovery]
+discovery_timeout_seconds = 10
+adapter_timeout_seconds = 1
+
+[execution]
+test_timeout_seconds = 15
+max_test_runs = 2
+max_tool_output_chars = 4000

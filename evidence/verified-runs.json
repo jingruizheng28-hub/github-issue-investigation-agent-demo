@@ -1,0 +1,150 @@
+{
+  "source_commit": "3f22436e2bc0b8be9163d29a903b7f85ba07fe70",
+  "source_tree": "958fb74325c8ed6c7f12d6370408b0fa99e9e15c",
+  "source_file_count": 297,
+  "recorded_on": "2026-12-19",
+  "target": "two controlled synthetic issues",
+  "live_runs": [
+    {
+      "case": "csv",
+      "sample_commit": "63f783bbf63c3a999d596b3395d6bc89a2c92ca1",
+      "provider": "DeepSeek",
+      "openminion_version": "0.1.9",
+      "model": "deepseek-flash",
+      "thinking": "disabled",
+      "model_calls": 5,
+      "tool_calls": 2,
+      "sdk_prepared": 5,
+      "sdk_encoded": 5,
+      "sent": 5,
+      "confirmed": 5,
+      "dispatch": 5,
+      "elapsed_ms": 35170,
+      "stop": "no_useful_action",
+      "starts": 3,
+      "released_executions": 3,
+      "cleanup": true,
+      "actions": [
+        "plan",
+        "read_file",
+        "run_registered_test",
+        "evaluate",
+        "stop"
+      ],
+      "registered_tests": [
+        {
+          "test_id": "adapter_csv",
+          "outcome": "failed",
+          "tests_run": 5,
+          "started": true,
+          "status": "completed",
+          "exit_code": 1
+        }
+      ],
+      "first_request_bytes": 7207,
+      "independent_result": "localized",
+      "exit_code": 0,
+      "receipt_sha256": "4757c47ff21a61718a2ddc5270bcacd5ce6fa66501bdea2b1c7f8f6075f97e1a",
+      "test_outcomes": {
+        "empty": "passed",
+        "escaped_quote": "failed",
+        "mixed": "failed",
+        "plain": "passed",
+        "quoted_comma": "failed"
+      }
+    },
+    {
+      "case": "pagination",
+      "sample_commit": "19d0a58d4422cfc8a32c27bbef461e0d7f703886",
+      "provider": "DeepSeek",
+      "openminion_version": "0.1.9",
+      "model": "deepseek-flash",
+      "thinking": "disabled",
+      "model_calls": 8,
+      "tool_calls": 5,
+      "sdk_prepared": 8,
+      "sdk_encoded": 8,
+      "sent": 8,
+      "confirmed": 8,
+      "dispatch": 8,
+      "elapsed_ms": 41530,
+      "stop": "no_useful_action",
+      "starts": 4,
+      "released_executions": 4,
+      "cleanup": true,
+      "actions": [
+        "plan",
+        "read_file",
+        "read_file",
+        "read_file",
+        "run_registered_test",
+        "run_registered_test",
+        "evaluate",
+        "stop"
+      ],
+      "registered_tests": [
+        {
+          "test_id": "pagination_repro",
+          "outcome": "failed",
+          "tests_run": 2,
+          "started": true,
+          "status": "completed",
+          "exit_code": 1
+        },
+        {
+          "test_id": "adapter_pagination",
+          "outcome": "failed",
+          "tests_run": 5,
+          "started": true,
+          "status": "completed",
+          "exit_code": 1
+        }
+      ],
+      "first_request_bytes": 8045,
+      "independent_result": "localized",
+      "exit_code": 0,
+      "receipt_sha256": "8e6f4eaeee3f46764740d7d13c7b7aa2529d20bad1985edfa3af5e0873e05398"
+    }
+  ],
+  "offline_unit": [
+    {
+      "case": "csv",
+      "mode": "unit",
+      "dispatch": 0,
+      "negative_checks": 149,
+      "scripted_model_steps": 6,
+      "tool_calls": 3,
+      "cleanup": true,
+      "receipt_sha256": "2b92294c5c7948f5178e3a74251fcb283ef76409213a6d6f4386130049707b75"
+    },
+    {
+      "case": "pagination",
+      "mode": "unit",
+      "dispatch": 0,
+      "negative_checks": 149,
+      "scripted_model_steps": 6,
+      "tool_calls": 3,
+      "cleanup": true,
+      "receipt_sha256": "d101fec1fe3e8fd64bcad108c92de8e818ebb5605c318a3884b8cf001ebe02d2"
+    }
+  ],
+  "other_offline_checks": {
+    "csv_grader": 100,
+    "pagination_grader": 96,
+    "six_test_modules": 110,
+    "test_errors": 0,
+    "test_failures": 0,
+    "test_skips": 0
+  },
+  "distinct_setup_abort": {
+    "case": "pagination",
+    "stage": "Docker preflight",
+    "requests": 0,
+    "counted_as_completed": false
+  },
+  "limits": [
+    "One completed live run per case",
+    "No live Cortensor Portal calls in this evaluation",
+    "No claim of general success rate"
+  ]
+}

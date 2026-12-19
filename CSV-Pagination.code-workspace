@@ -1,0 +1,24 @@
+{
+  "folders": [
+    {
+      "name": "共用驱动",
+      "path": "src/demos/controlled_cases/driver"
+    },
+    {
+      "name": "CSV 题面与源码",
+      "path": "src/phase2_benchmark/public/t2"
+    },
+    {
+      "name": "CSV 评分",
+      "path": "src/demos/controlled_cases/grading/csv"
+    },
+    {
+      "name": "分页题面与源码",
+      "path": "src/cases/pagination"
+    },
+    {
+      "name": "分页评分",
+      "path": "src/demos/controlled_cases/grading/pagination"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "controlled_public_fixture",
+  "provider": "cortensor_portal",
+  "repository": "example/controlled-fixture",
+  "issue_number": 1,
+  "commit_id": "0000000000000000000000000000000000000000",
+  "issue_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "model": "UNSET",
+  "images": [
+    "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "pr6": "0000000000000000000000000000000000000000000000000000000000000000",
+  "pr7": "0000000000000000000000000000000000000000000000000000000000000000",
+  "environment_permitted": false,
+  "transfer_permitted": false,
+  "charges_permitted": false,
+  "tests_permitted": false
+}

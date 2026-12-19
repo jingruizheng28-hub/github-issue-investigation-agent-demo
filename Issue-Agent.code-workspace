@@ -1,0 +1,60 @@
+{
+  "folders": [
+    {
+      "name": "00 入口与根目录文件",
+      "path": "docs"
+    },
+    {
+      "name": "01 双案演示与独立评分",
+      "path": "src/demos"
+    },
+    {
+      "name": "02 调查循环与工具",
+      "path": "src/agent"
+    },
+    {
+      "name": "03 工作区、检索与执行",
+      "path": "src/environment"
+    },
+    {
+      "name": "04 容器内执行与测试模板",
+      "path": "src/sandbox_images"
+    },
+    {
+      "name": "05 共享契约",
+      "path": "src/shared"
+    },
+    {
+      "name": "06 默认配置",
+      "path": "src/config"
+    },
+    {
+      "name": "07 受控任务与回执",
+      "path": "src/phase2_runtime"
+    },
+    {
+      "name": "08 批次评测与公开样例",
+      "path": "src/phase2_benchmark"
+    },
+    {
+      "name": "09 分页任务与源码",
+      "path": "src/cases"
+    },
+    {
+      "name": "10 离线评估",
+      "path": "src/evaluation"
+    },
+    {
+      "name": "11 示例程序",
+      "path": "src/examples"
+    },
+    {
+      "name": "12 分层测试",
+      "path": "src/tests"
+    },
+    {
+      "name": "13 仓库探索说明",
+      "path": "src/docs"
+    }
+  ]
+}

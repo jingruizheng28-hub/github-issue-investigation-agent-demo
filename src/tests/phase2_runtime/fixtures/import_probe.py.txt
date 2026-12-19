@@ -1,0 +1,19 @@
+"""Only for a separately approved, disposable controlled fixture."""
+import os
+from pathlib import Path
+import unittest
+
+if (Path(__file__).resolve().parent != Path("/workspace")
+        or os.name != "posix" or os.getuid() != 65532):
+    raise RuntimeError("Controlled sandbox required")
+
+marker = Path("/tmp/pr7-import-observed")
+with marker.open("xb") as stream:
+    stream.write(b"imported")
+if marker.read_bytes() != b"imported":
+    raise RuntimeError("Marker unavailable")
+
+
+class ImportProbe(unittest.TestCase):
+    def test_marker_observed(self):
+        self.assertEqual(marker.read_bytes(), b"imported")
